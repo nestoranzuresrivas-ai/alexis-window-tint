@@ -1,24 +1,27 @@
 /* ---- Design tokens ----
-   Concept: tinted glass. Dark, precise, automotive; real photography does
-   the talking. One accent (ember orange, matches the logo's arc), flat
-   surfaces with hairline borders, 4px corners, no glow shadows. */
+   Brand: black, red, silver and orange, taken from the client's circular
+   badge (assets/logo-badge.png). Red is the action color (buttons, links on
+   light); orange is for highlights on black only (2.2:1 on white, so never
+   on light backgrounds); silver is the wordmark and secondary text on
+   black. Flat surfaces, hairline borders, 4px corners. */
 :root {
-  --color-ink: #0f2036;          /* header, footer, dark bands, intro layer */
-  --color-primary: #1b3558;      /* brand navy: headings on light */
-  --color-accent: #c2410c;       /* ember orange: the only accent (4.9:1 on glass white) */
-  --color-accent-dark: #9a3412;  /* hover/darken */
-  --color-accent-bright: #fb923c;/* amber: on dark backgrounds only (7:1+ on ink) */
+  --color-ink: #050505;          /* header, footer, dark bands, intro layer */
+  --color-primary: #111214;      /* headings on light (18.7:1 on white) */
+  --color-accent: #d4141c;       /* brand red: CTAs + links on light (5.4:1 on white; white text on it 5.4:1) */
+  --color-accent-dark: #a50f15;  /* hover/darken (7.8:1 with white) */
+  --color-accent-bright: #f59e0b;/* orange: on black only (9.2:1) */
+  --color-silver: #c7ccd1;       /* wordmark + text on black (12:1) */
   --color-bg: #ffffff;
-  --color-bg-alt: #f6f8fb;       /* glass white */
-  --color-border: #d9e0e8;       /* hairline */
-  --color-text: #1a2533;
-  --color-text-muted: #4b5a6b;   /* 6.9:1 on white, 6.6:1 on glass white */
+  --color-bg-alt: #f5f5f6;
+  --color-border: #e1e2e5;       /* hairline */
+  --color-text: #16171a;
+  --color-text-muted: #55595f;   /* 6.5:1 on #f5f5f6 */
   --color-star: #b45309;         /* stars on light (5:1 on white) */
 
-  --color-on-dark: #dbe4f0;
-  --color-on-dark-muted: #b6c3d4; /* 9:1 on ink */
+  --color-on-dark: #e6e8eb;
+  --color-on-dark-muted: #a9afb6; /* 8.9:1 on ink */
   --color-hairline-dark: rgba(255, 255, 255, 0.14);
-  --color-accent-soft: rgba(194, 65, 12, 0.08);
+  --color-accent-soft: rgba(212, 20, 28, 0.07);
 
   --font-heading: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
   --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
@@ -37,13 +40,12 @@
   --container-width: 1200px;
   --mobile-bar-height: 56px;
 
-  /* Tint-darkness swatch scale (services.html) — ink to near-white, same
-     hue family as the brand navy so the reference stays on-brand. */
-  --tint-5: var(--color-ink);
-  --tint-20: #3c5170;
-  --tint-35: #7f8c9c;
-  --tint-50: #c0c8d2;
-  --tint-70: #eef1f5;
+  /* Tint-darkness swatch scale (services.html) — black to near-white. */
+  --tint-5: #0b0b0c;
+  --tint-20: #3a3c40;
+  --tint-35: #7c8086;
+  --tint-50: #bfc2c6;
+  --tint-70: #eeeff1;
 }
 
 /* ---- Reset ---- */
@@ -134,21 +136,29 @@ p { max-width: var(--measure); }
 /* ---- Header ---- */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-ink); border-bottom: 1px solid var(--color-hairline-dark); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 72px; padding-block: var(--space-1); }
-.logo { flex: none; font-family: var(--font-heading); font-weight: 600; font-size: 1.5rem; letter-spacing: 0; color: #fff; white-space: nowrap; }
-.logo-accent { color: var(--color-accent-bright); }
-
-/* Real logo badge — kept small and self-contained so its busier
-   black/orange/gold artwork reads as a fixed-size mark next to the
-   wordmark rather than bleeding into the palette. */
-.logo-mark {
-  display: inline-block;
-  height: 34px;
-  width: auto;
-  vertical-align: middle;
-  margin-right: var(--space-1);
-  border-radius: var(--radius);
-  box-shadow: 0 0 0 1px var(--color-hairline-dark);
+.logo { flex: none; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.logo-sun { width: 30px; height: 19px; color: var(--color-accent-bright); flex: none; }
+/* Silver, bold italic wordmark echoing the badge's chrome lettering. Solid
+   silver first; a brushed-metal gradient where background-clip text works. */
+.logo-word {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-silver);
 }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .logo-word {
+    background: linear-gradient(180deg, #ffffff 0%, #d9dde1 45%, #9aa1a8 55%, #e9ecef 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
 
 .nav-toggle { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 44px; min-height: 44px; background: none; border: none; }
 .nav-toggle span { width: 22px; height: 2px; background: #fff; display: block; }
@@ -204,7 +214,8 @@ p { max-width: var(--measure); }
   /* The fixed bottom bar takes over the call action on phones. */
   .header-cta { display: none; }
   .header-inner { min-height: 64px; }
-  .logo { font-size: 1.375rem; }
+  .logo-word { font-size: 1.25rem; }
+  .logo-sun { width: 26px; height: 16px; }
 }
 
 /* ---- Icons ---- */
@@ -247,7 +258,7 @@ p { max-width: var(--measure); }
   width: 900px; height: 500px;
   max-width: 100%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, rgba(251, 146, 60, 0.10), rgba(251, 146, 60, 0));
+  background: radial-gradient(closest-side, rgba(212, 20, 28, 0.16), rgba(212, 20, 28, 0));
   pointer-events: none;
 }
 .section-accent > * { position: relative; z-index: 1; }
@@ -325,7 +336,7 @@ p { max-width: var(--measure); }
   width: 100%;
   aspect-ratio: 3 / 4;
   border-radius: 2px;
-  box-shadow: inset 0 0 0 1px rgba(15, 32, 54, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(5, 5, 5, 0.12);
 }
 .tint-swatch-color[data-pct="5"] { background: var(--tint-5); }
 .tint-swatch-color[data-pct="20"] { background: var(--tint-20); }
@@ -350,7 +361,7 @@ p { max-width: var(--measure); }
 .gallery-photo figcaption {
   position: absolute; inset: auto 0 0 0;
   padding: var(--space-4) var(--space-3) var(--space-2);
-  background: linear-gradient(to top, rgba(15, 32, 54, 0.9), rgba(15, 32, 54, 0));
+  background: linear-gradient(to top, rgba(5, 5, 5, 0.9), rgba(5, 5, 5, 0));
   color: #fff;
   font-family: var(--font-heading);
   font-weight: 600;
@@ -391,14 +402,14 @@ p { max-width: var(--measure); }
 }
 .ba-handle svg { width: 20px; height: 20px; }
 
-.ba-label { position: absolute; top: var(--space-1); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: rgba(15, 32, 54, 0.8); padding: 4px 8px; border-radius: 2px; pointer-events: none; }
+.ba-label { position: absolute; top: var(--space-1); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; background: rgba(5, 5, 5, 0.8); padding: 4px 8px; border-radius: 2px; pointer-events: none; }
 .ba-label-before { left: var(--space-1); }
 .ba-label-after { right: var(--space-1); }
 
 .ba-hint {
   position: absolute; bottom: var(--space-2); left: 50%; transform: translateX(-50%);
   display: flex; align-items: center; gap: 8px;
-  background: rgba(15, 32, 54, 0.85); color: #fff;
+  background: rgba(5, 5, 5, 0.85); color: #fff;
   font-size: 0.8125rem; font-weight: 600;
   padding: 6px 12px; border-radius: var(--radius);
   opacity: 1; transition: opacity 0.2s ease; pointer-events: none; white-space: nowrap;
@@ -424,22 +435,6 @@ p { max-width: var(--measure); }
 .footer-col h3 { color: #fff; font-size: 1.25rem; margin-bottom: var(--space-2); }
 .footer-col a { transition: color 0.15s ease; }
 .footer-col a:hover { color: var(--color-accent-bright); }
-.footer-col .footer-logo { color: #fff; font-size: 1.5rem; margin-bottom: var(--space-2); }
-.footer-social { display: flex; gap: var(--space-1); margin-top: var(--space-3); }
-.footer-social a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius);
-  border: 1px solid var(--color-hairline-dark);
-  color: var(--color-on-dark);
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-.footer-social a:hover { color: var(--color-accent-bright); border-color: rgba(251, 146, 60, 0.5); }
-.footer-social svg { width: 16px; height: 16px; fill: currentColor; }
 .footer-bottom { border-top: 1px solid var(--color-hairline-dark); padding-block: var(--space-3); font-size: 0.875rem; color: var(--color-on-dark-muted); }
 
 /* ---- Shared video hero layers (home hero + inner page banners) ---- */
@@ -462,10 +457,10 @@ p { max-width: var(--measure); }
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg,
-    rgba(15, 32, 54, 0.94) 0%,
-    rgba(15, 32, 54, 0.82) 38%,
-    rgba(15, 32, 54, 0.45) 72%,
-    rgba(15, 32, 54, 0.3) 100%);
+    rgba(5, 5, 5, 0.94) 0%,
+    rgba(5, 5, 5, 0.82) 38%,
+    rgba(5, 5, 5, 0.45) 72%,
+    rgba(5, 5, 5, 0.3) 100%);
 }
 .hero-content { position: relative; z-index: 1; }
 
@@ -502,12 +497,12 @@ p { max-width: var(--measure); }
 .hero-stats {
   position: relative;
   z-index: 1;
-  background: rgba(15, 32, 54, 0.92); /* solid fallback */
+  background: rgba(5, 5, 5, 0.92); /* solid fallback */
   border-top: 1px solid var(--color-hairline-dark);
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .hero-stats {
-    background: rgba(15, 32, 54, 0.5);
+    background: rgba(5, 5, 5, 0.5);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
   }
@@ -533,7 +528,7 @@ p { max-width: var(--measure); }
   .hero { min-height: calc(100svh - 64px - var(--mobile-bar-height)); }
   .hero .hero-content { padding-block: var(--space-5) var(--space-4); }
   .hero p.lede { font-size: 1.0625rem; margin: var(--space-2) 0 var(--space-3); }
-  .hero-video-overlay { background: linear-gradient(90deg, rgba(15, 32, 54, 0.9) 0%, rgba(15, 32, 54, 0.7) 100%); }
+  .hero-video-overlay { background: linear-gradient(90deg, rgba(5, 5, 5, 0.9) 0%, rgba(5, 5, 5, 0.7) 100%); }
   .hero-stats-grid { grid-template-columns: 1fr 1fr; }
   .hero-stat { padding: 0.75rem var(--space-2) 0.75rem 0; min-width: 0; }
   .hero-stat strong { font-size: 1.875rem; }
@@ -585,7 +580,7 @@ p { max-width: var(--measure); }
   cursor: pointer;
   animation: intro-lift 600ms cubic-bezier(0.7, 0, 0.2, 1) 1200ms forwards;
 }
-.intro-logo { height: 76px; width: auto; border-radius: var(--radius); animation: fade-in 300ms ease-out both; }
+.intro-logo { width: 160px; height: 160px; animation: fade-in 300ms ease-out both; }
 .intro-line {
   display: block;
   width: 160px;
@@ -614,7 +609,7 @@ p { max-width: var(--measure); }
 .page-hero .hero-video-overlay {
   background:
     repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 32px),
-    linear-gradient(90deg, rgba(15, 32, 54, 0.94) 0%, rgba(15, 32, 54, 0.8) 45%, rgba(15, 32, 54, 0.55) 100%);
+    linear-gradient(90deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.8) 45%, rgba(5, 5, 5, 0.55) 100%);
 }
 .page-hero h1 { color: #fff; font-size: clamp(2.75rem, 6vw, 4.5rem); line-height: 0.95; letter-spacing: -0.02em; }
 .page-hero .lede { color: var(--color-on-dark); max-width: var(--measure); margin: var(--space-2) 0 0; font-size: 1.125rem; }
@@ -711,3 +706,71 @@ p { max-width: var(--measure); }
     }
   }
 }
+
+/* ---- Brand badge ---- */
+.footer-badge-link { display: inline-block; margin-bottom: var(--space-2); }
+.footer-badge { width: 160px; height: 160px; }
+.hero-badge { display: none; }
+@media (min-width: 1100px) {
+  .hero .hero-content { padding-right: calc(clamp(340px, 30vw, 440px) + var(--space-5)); }
+  .hero-badge {
+    display: block;
+    position: absolute;
+    right: var(--space-3);
+    top: 50%;
+    width: clamp(340px, 30vw, 440px);
+    height: auto;
+    transform: translateY(-50%);
+  }
+  /* Reserve the 3 lines Barlow needs here, so the heading font swapping in
+     on a first visit doesn't push the copy below it down. */
+  .hero h1 { font-size: clamp(3.25rem, 6.2vw, 6.5rem); min-height: calc(3 * 0.92em); }
+}
+.about-brand-grid { display: grid; grid-template-columns: 440px 1fr; gap: var(--space-6); align-items: center; }
+.about-badge { width: 100%; height: auto; }
+@media (max-width: 760px) {
+  .about-brand-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .about-badge { max-width: 340px; margin-inline: auto; }
+}
+/* Subtle fade-in for the large badges (load-time; they sit near the top). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes badge-in {
+    from { opacity: 0; transform: translateY(-50%) scale(0.97); }
+    to { opacity: 1; transform: translateY(-50%); }
+  }
+  @keyframes badge-in-flat {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  .hero-badge { animation: badge-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+  .intro-active .hero-badge { animation-delay: 1.55s; }
+  .about-badge { animation: badge-in-flat 900ms cubic-bezier(0.16, 1, 0.3, 1) 150ms both; }
+}
+
+/* ---- Social buttons (replace the badge's QR codes on the web) ---- */
+.social-buttons { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-3); }
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 14px 8px 12px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.2;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.social-btn:hover { border-color: var(--color-accent); }
+.social-btn svg { width: 22px; height: 22px; flex: none; fill: currentColor; color: var(--color-accent); }
+.social-btn span { display: flex; flex-direction: column; }
+.social-btn strong { font-size: 0.9375rem; }
+.social-btn small { font-size: 0.8125rem; color: var(--color-text-muted); }
+.site-footer .social-btn { background: transparent; border-color: var(--color-hairline-dark); color: #fff; }
+.site-footer .social-btn:hover { border-color: var(--color-accent-bright); }
+.site-footer .social-btn svg { color: var(--color-accent-bright); }
+.site-footer .social-btn small { color: var(--color-on-dark-muted); }
+.section-accent .lede a, .lede a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.section .lede a:hover { color: var(--color-accent); }
+.section-accent .lede a:hover { color: var(--color-accent-bright); }

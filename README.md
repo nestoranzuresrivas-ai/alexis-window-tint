@@ -27,7 +27,7 @@ No build step needed, but how you open it matters:
 index.html          Home
 services.html       Services & film types
 pricing.html        Full pricing tables
-gallery.html        Photo gallery (3 real jobs + placeholders)
+gallery.html        Photo gallery (real jobs + a placeholder)
 about.html          Experience + reviews
 contact.html        Address, phone, email, hours, map
 css/styles.css      All styles + design tokens (colors, fonts, spacing)
@@ -36,7 +36,8 @@ js/scroll-motion.js Scroll reveals (IntersectionObserver, no library)
 js/animations.js    Count-up, hero-video reduced-motion guard (built on Motion)
 js/before-after.js  Before/after drag-compare sliders (home page)
 js/vendor/motion.js Vendored copy of the Motion animation library (motion.dev)
-images/             Photo assets go here
+assets/             Source logo badge (not served)
+images/             Web images (WebP photos, badge copies, icons, share image)
 videos/             Hero background video (all six pages)
 ```
 
@@ -113,7 +114,7 @@ remaining placeholders with a `.gallery-photo` figure:
 
 ```html
 <figure class="gallery-photo">
-  <img src="images/sedan-front.jpg" alt="Describe the photo here" loading="lazy" width="270" height="195">
+  <img src="images/sedan-front.webp" alt="Describe the photo here" loading="lazy" width="270" height="195">
   <figcaption>Category &mdash; Short Label</figcaption>
 </figure>
 ```
@@ -137,23 +138,38 @@ header/footer social icons and in the `AutomotiveBusiness` JSON-LD in
 block also carries the phone, address, and hours, so keep it in sync with
 the footer.
 
-## The real logo
+## Logo and brand
 
-Every page's header and footer show the real logo badge
-(`images/logo-mark.png`, cropped from the client's circular emblem —
-arc, stars, sunburst, and car, with the "ALEXIS WINDOW TINT" wordmark
-and knife graphic cropped off) next to the text wordmark:
+The client's circular badge is the source file: `assets/logo-badge.png`
+(full resolution, corners cut to transparent; not served by any page).
+Everything else is generated from it:
 
-```html
-<a class="logo" href="index.html"><img class="logo-mark" src="images/logo-mark.png" alt="" width="61" height="34">Alexis <span class="logo-accent">Window Tint</span></a>
-```
+| File | Used for |
+| --- | --- |
+| `images/logo-badge-480.webp`, `-960.webp` | Footer (160px), About page and home hero (desktop) |
+| `images/logo-badge-512.jpg` | `logo` in the home page's JSON-LD |
+| `images/og-image.jpg` | 1200x630 social-share image (badge centered on black) |
+| `images/favicon-32.png`, `apple-touch-icon.png` (180), `icon-512.png` | Icons, cropped to the badge's sun |
 
-`.logo-mark` (in `css/styles.css`) fixes its height at 34px with a
-small rounded corner and hairline ring, so the badge's busier
-black/orange/gold artwork stays contained next to the site's own
-wordmark instead of dominating the header. `alt=""` because
-the adjacent text already names the business — update it if the badge
-is ever used somewhere without that text nearby.
+The web copies have the badge's two QR codes (and their labels) blacked
+out: on a website they're replaced by real Facebook and Instagram buttons
+(`.social-btn`), which sit next to the badge on the About page and in
+every footer.
+
+The header does not use the badge. It uses a text wordmark,
+`ALEXIS WINDOW TINT` in silver bold-italic Barlow Condensed (`.logo-word`),
+next to a small orange sun drawn in inline SVG (`.logo-sun`).
+
+Palette (tokens in `css/styles.css`): black, red `#d4141c` for buttons and
+links on light backgrounds, silver for the wordmark and secondary text on
+black, and orange `#f59e0b` for highlights on black only (it fails
+contrast on white).
+
+## Images
+
+All photos are WebP, each under 200 KB. To add one, convert it first, e.g.
+with Pillow: `Image.open(src).save(dst, quality=80, method=6)`, resized to
+at most ~1200px on the long side.
 
 ## The tint-shade reference
 
@@ -174,7 +190,7 @@ the five compact page banners (`.page-hero.hero-video`) alike:
 
 ```html
 <section class="hero hero-video">      <!-- or class="page-hero hero-video" on the other five pages -->
-  <video class="hero-video-bg" autoplay muted loop playsinline poster="images/hero-poster.jpg" aria-hidden="true">
+  <video class="hero-video-bg" autoplay muted loop playsinline poster="images/hero-poster.webp" aria-hidden="true">
     <source src="videos/hero-tint.mp4" type="video/mp4">
   </video>
   <div class="hero-video-overlay" aria-hidden="true"></div>
@@ -205,9 +221,9 @@ some perceived detail lost to denoising. CRF 26 (rather than the
 original 28) spends the extra ~600KB where the grade needs it — dark,
 denoised footage compresses more efficiently than noisy footage, so
 even at a lower CRF the result lands close to the original file size.
-`images/hero-poster.jpg` is a frame grabbed straight from that same
+`images/hero-poster.webp` is a frame grabbed straight from that same
 graded, encoded file (`ffmpeg -ss 5 -i videos/hero-tint.mp4 -frames:v 1
--q:v 3 images/hero-poster.jpg`), so it matches exactly what plays.
+-q:v 3 hero.jpg`, then converted to WebP), so it matches exactly what plays.
 
 `.hero-video-overlay` (in `css/styles.css`) lays a left-to-right ink-navy
 gradient over the video — dark behind the left-aligned headline, clearing

@@ -49,11 +49,11 @@ HTML files (no templating engine).
   hero background video: reduced-motion visitors get `video.pause()` +
   `autoplay` removed via JS (declarative `autoplay` can't be stopped
   by CSS/media query alone), landing on the poster frame.
-- Real client-provided assets now in use: logo badge
-  (`images/logo-mark.png`), 3 real job photos (pool enclosure, GMC
+- Real client-provided assets now in use: the circular brand badge
+  (`assets/logo-badge.png`; web copies in `images/`), 3 real job photos (pool enclosure, GMC
   truck, orange tractor) in the gallery, and a homepage hero background
   video (`videos/hero-tint.mp4`, tint application B-roll) with poster
-  (`images/hero-poster.jpg`).
+  (`images/hero-poster.webp`).
 - Facebook review link is live in about.html
   (https://www.facebook.com/share/1Bhx1ScgYz/?mibextid=wwXIfr).
 
@@ -71,21 +71,21 @@ HTML files (no templating engine).
 ## Evidence on Hand
 
 - Real photos: pool enclosure tint job, GMC truck, orange Kubota
-  tractor (`images/gallery-*.jpg`), cropped from a client-provided
+  tractor (`images/gallery-*.webp`), cropped from a client-provided
   promo flyer.
-- Real logo (`images/logo-mark.png`), cropped from a client-provided
+- Earlier logo crop (`images/logo-mark.png`, now removed), cropped from a client-provided
   logo file.
 - Site copy states: 13+ years experience, 23+ happy customers, 100%
   recommend rate, 5-star Google & Facebook rating, 746 Facebook likes
   — client-provided claims, not independently verified. Do not invent
   additional stats, testimonial quotes, case studies, or press.
 
-- Current visual identity ("tinted glass"): ink navy #0f2036 (header,
-  footer, dark bands), brand navy #1b3558, ember orange #c2410c as the
-  only accent (amber #fb923c on dark only), glass white #f6f8fb,
-  hairline #d9e0e8. Barlow Condensed headings (sentence case), Inter
-  body at 17px. 4px radius, flat cards, no glow shadows. One memorable
-  moment (hero + tint-reveal intro); everything else quiet.
+- Current visual identity: black, red #d4141c, silver, and orange
+  #f59e0b, from the client's circular badge (assets/logo-badge.png).
+  Header uses a silver bold-italic "ALEXIS WINDOW TINT" wordmark with a
+  sun, not the badge; the badge appears large on the About page, in the
+  home hero on desktop, and at 160px in the footer. Barlow Condensed
+  headings, Inter body at 17px, 4px radius, flat cards.
 
 ## Product Principles
 
