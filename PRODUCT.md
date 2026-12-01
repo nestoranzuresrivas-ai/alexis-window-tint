@@ -83,8 +83,9 @@ HTML files (no templating engine).
 - Current visual identity: black, red #d4141c, silver, and orange
   #f59e0b, from the client's circular badge (assets/logo-badge.png).
   Header uses a silver bold-italic "ALEXIS WINDOW TINT" wordmark with a
-  sun, not the badge; the badge appears large on the About page, in the
-  home hero on desktop, and at 160px in the footer. Barlow Condensed
+  sun, not the badge; the badge (used exactly as provided, QR codes
+  included) appears large on the About page, in the home hero on desktop,
+  and at 160px in the footer. Barlow Condensed
   headings, Inter body at 17px, 4px radius, flat cards.
 
 ## Product Principles

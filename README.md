@@ -140,34 +140,40 @@ the footer.
 
 ## Logo and brand
 
-The client's circular badge is the source file: `assets/logo-badge.png`
-(full resolution, corners cut to transparent; not served by any page).
-Everything else is generated from it:
+The client's circular badge is used **exactly as provided**, QR codes
+included. The only change from the client's file is that its white corners
+are transparent (the circle is not perfectly round, so the cutout follows
+its real edge rather than a drawn circle). Don't mask, recolor, or
+otherwise edit the artwork.
 
 | File | Used for |
 | --- | --- |
-| `images/logo-badge-480.webp`, `-960.webp` | Footer (160px), About page and home hero (desktop) |
-| `images/logo-badge-512.jpg` | `logo` in the home page's JSON-LD |
+| `assets/logo-badge.png` | Master: full resolution (1254px), lossless, transparent corners |
+| `images/logo-badge.webp` | Full resolution (1254px, WebP quality 92) for large displays |
+| `images/logo-badge-480.webp` | Small displays: footer (160px), loading intro, 1x hero |
+| `images/logo-badge-512.jpg` | `logo` in the home page's JSON-LD (on black) |
 | `images/og-image.jpg` | 1200x630 social-share image (badge centered on black) |
 | `images/favicon-32.png`, `apple-touch-icon.png` (180), `icon-512.png` | Icons, cropped to the badge's sun |
 
-The web copies have the badge's two QR codes (and their labels) blacked
-out: on a website they're replaced by real Facebook and Instagram buttons
-(`.social-btn`), which sit next to the badge on the About page and in
-every footer.
+The About page shows the badge large enough for its QR codes to scan:
+560px wide beside the copy on desktop, the full content width (up to
+600px) when stacked on smaller screens. Real Facebook and Instagram
+buttons (`.social-btn`) sit beside it and in every footer for people
+already on their phone.
 
 The header does not use the badge. It uses a text wordmark,
 `ALEXIS WINDOW TINT` in silver bold-italic Barlow Condensed (`.logo-word`),
 next to a small orange sun drawn in inline SVG (`.logo-sun`).
 
-Palette (tokens in `css/styles.css`): black, red `#d4141c` for buttons and
-links on light backgrounds, silver for the wordmark and secondary text on
-black, and orange `#f59e0b` for highlights on black only (it fails
-contrast on white).
+Palette (tokens in `css/styles.css`), sampled from the badge: black, red
+`#d4141c` for buttons and links on light backgrounds, neutral silver
+`#c8c8c8` for the wordmark and secondary text on black, and orange
+`#f59e0b` for highlights on black only (it fails contrast on white).
 
 ## Images
 
-All photos are WebP, each under 200 KB. To add one, convert it first, e.g.
+All photos are WebP, each under 200 KB (the full-resolution badge is the
+one deliberate exception, at about 280 KB). To add one, convert it first, e.g.
 with Pillow: `Image.open(src).save(dst, quality=80, method=6)`, resized to
 at most ~1200px on the long side.
 

@@ -10,16 +10,16 @@
   --color-accent: #d4141c;       /* brand red: CTAs + links on light (5.4:1 on white; white text on it 5.4:1) */
   --color-accent-dark: #a50f15;  /* hover/darken (7.8:1 with white) */
   --color-accent-bright: #f59e0b;/* orange: on black only (9.2:1) */
-  --color-silver: #c7ccd1;       /* wordmark + text on black (12:1) */
+  --color-silver: #c8c8c8;       /* the badge's neutral chrome: wordmark + text on black (12:1) */
   --color-bg: #ffffff;
   --color-bg-alt: #f5f5f6;
   --color-border: #e1e2e5;       /* hairline */
   --color-text: #16171a;
-  --color-text-muted: #55595f;   /* 6.5:1 on #f5f5f6 */
+  --color-text-muted: #57575b;   /* 6.6:1 on #f5f5f6 */
   --color-star: #b45309;         /* stars on light (5:1 on white) */
 
-  --color-on-dark: #e6e8eb;
-  --color-on-dark-muted: #a9afb6; /* 8.9:1 on ink */
+  --color-on-dark: #e8e8e9;
+  --color-on-dark-muted: #ababae; /* 8.9:1 on ink */
   --color-hairline-dark: rgba(255, 255, 255, 0.14);
   --color-accent-soft: rgba(212, 20, 28, 0.07);
 
@@ -152,7 +152,7 @@ p { max-width: var(--measure); }
 }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .logo-word {
-    background: linear-gradient(180deg, #ffffff 0%, #d9dde1 45%, #9aa1a8 55%, #e9ecef 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 45%, #9d9d9f 55%, #ececec 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -726,11 +726,13 @@ p { max-width: var(--measure); }
      on a first visit doesn't push the copy below it down. */
   .hero h1 { font-size: clamp(3.25rem, 6.2vw, 6.5rem); min-height: calc(3 * 0.92em); }
 }
-.about-brand-grid { display: grid; grid-template-columns: 440px 1fr; gap: var(--space-6); align-items: center; }
+/* Large enough that the badge's QR codes stay scannable: 640px beside the
+   copy on desktop, the full content width (up to 640px) when stacked. */
+.about-brand-grid { display: grid; grid-template-columns: 640px 1fr; gap: var(--space-5); align-items: center; }
 .about-badge { width: 100%; height: auto; }
-@media (max-width: 760px) {
+@media (max-width: 1099px) {
   .about-brand-grid { grid-template-columns: 1fr; gap: var(--space-4); }
-  .about-badge { max-width: 340px; margin-inline: auto; }
+  .about-badge { max-width: 640px; }
 }
 /* Subtle fade-in for the large badges (load-time; they sit near the top). */
 @media (prefers-reduced-motion: no-preference) {
