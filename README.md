@@ -151,9 +151,10 @@ otherwise edit the artwork.
 | `assets/logo-badge.png` | Master: full resolution (1254px), lossless, transparent corners |
 | `images/logo-badge.webp` | Full resolution (1254px, WebP quality 92) for large displays |
 | `images/logo-badge-480.webp` | Small displays: footer (160px), loading intro, 1x hero |
+| `images/logo-badge-96.webp` | Header logo (52px desktop, 44px mobile) |
 | `images/logo-badge-512.jpg` | `logo` in the home page's JSON-LD (on black) |
 | `images/og-image.jpg` | 1200x630 social-share image (badge centered on black) |
-| `images/favicon-32.png`, `apple-touch-icon.png` (180), `icon-512.png` | Icons, cropped to the badge's sun |
+| `images/favicon-32.png`, `apple-touch-icon.png` (180), `icon-512.png` | Icons: the full badge (apple-touch on black) |
 
 The About page shows the badge large enough for its QR codes to scan:
 560px wide beside the copy on desktop, the full content width (up to
@@ -161,9 +162,9 @@ The About page shows the badge large enough for its QR codes to scan:
 buttons (`.social-btn`) sit beside it and in every footer for people
 already on their phone.
 
-The header does not use the badge. It uses a text wordmark,
-`ALEXIS WINDOW TINT` in silver bold-italic Barlow Condensed (`.logo-word`),
-next to a small orange sun drawn in inline SVG (`.logo-sun`).
+The header shows a small circular copy of the badge (`.logo-badge`, linked
+to the home page) next to the text wordmark `ALEXIS WINDOW TINT` in silver
+bold-italic Barlow Condensed (`.logo-word`).
 
 Palette (tokens in `css/styles.css`), sampled from the badge: black, red
 `#d4141c` for buttons and links on light backgrounds, neutral silver

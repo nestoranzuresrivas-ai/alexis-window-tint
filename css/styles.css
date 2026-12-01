@@ -137,7 +137,9 @@ p { max-width: var(--measure); }
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-ink); border-bottom: 1px solid var(--color-hairline-dark); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 72px; padding-block: var(--space-1); }
 .logo { flex: none; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
-.logo-sun { width: 30px; height: 19px; color: var(--color-accent-bright); flex: none; }
+/* Circular badge (96px source, sharp at 2x for the 44px mobile size and
+   near-2x at 52px desktop). Fixed size from width/height, so no shift. */
+.logo-badge { width: 52px; height: 52px; border-radius: 50%; flex: none; }
 /* Silver, bold italic wordmark echoing the badge's chrome lettering. Solid
    silver first; a brushed-metal gradient where background-clip text works. */
 .logo-word {
@@ -215,7 +217,7 @@ p { max-width: var(--measure); }
   .header-cta { display: none; }
   .header-inner { min-height: 64px; }
   .logo-word { font-size: 1.25rem; }
-  .logo-sun { width: 26px; height: 16px; }
+  .logo-badge { width: 44px; height: 44px; }
 }
 
 /* ---- Icons ---- */
