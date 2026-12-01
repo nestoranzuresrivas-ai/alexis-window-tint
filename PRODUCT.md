@@ -55,7 +55,7 @@ HTML files (no templating engine).
   video (`videos/hero-tint.mp4`, tint application B-roll) with poster
   (`images/hero-poster.webp`).
 - Facebook review link is live in about.html
-  (https://www.facebook.com/share/1Bhx1ScgYz/?mibextid=wwXIfr).
+  (https://www.facebook.com/share/1FBdqsaQVb/).
 
 ## Brand Commitments
 
